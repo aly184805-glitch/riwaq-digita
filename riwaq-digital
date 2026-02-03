@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>رواق ديجيتال</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{margin:0;font-family:Arial;background:#0f172a;color:#fff}
+.container{max-width:900px;margin:auto;padding:20px}
+.card{background:#020617;border-radius:14px;padding:20px;margin:15px 0}
+.btn{background:#0ea5e9;color:#fff;padding:12px 18px;border-radius:10px;border:0;cursor:pointer}
+.hidden{display:none}
+.wallet{background:#020617;padding:12px;border-radius:10px;word-break:break-all}
+.success{color:#22c55e}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>📚 رواق ديجيتال</h1>
+<p>متجر منتجات رقمية – تسليم فوري</p>
+
+<!-- المتجر -->
+<div id="shop"></div>
+
+<!-- الدفع -->
+<div id="pay" class="card hidden">
+  <h2>💳 الدفع عبر USDT (TRC20)</h2>
+  <p>السعر:</p>
+  <h3 id="price"></h3>
+
+  <p>أرسل المبلغ إلى العنوان:</p>
+  <div class="wallet">
+    TCn8wX1g4HpdkX8gEN7BqRNWKCsSRzgsi8
+  </div>
+
+  <p>⚠️ أرسل فقط على شبكة TRC20</p>
+  <button class="btn" onclick="confirmPay()">تم الدفع</button>
+</div>
+
+<!-- التسليم -->
+<div id="delivery" class="card hidden">
+  <h2 class="success">✅ تم الدفع بنجاح</h2>
+  <p>اضغط لتحميل المنتج:</p>
+  <a id="download" class="btn">⬇️ تحميل المنتج</a>
+</div>
+
+</div>
+
+<script>
+// ================= المنتجات =================
+const products = [
+  {
+    id:1,
+    title:"كتاب التحليل الفني",
+    price:5,
+    file:"products/book1.pdf"
+  },
+  {
+    id:2,
+    title:"استراتيجية تداول الذهب",
+    price:7,
+    file:"products/book2.pdf"
+  }
+];
+
+// ================= عرض المتجر =================
+const shop = document.getElementById("shop");
+
+products.forEach(p=>{
+  shop.innerHTML += `
+    <div class="card">
+      <h3>${p.title}</h3>
+      <p>${p.price} USDT</p>
+      <button class="btn" onclick="buy(${p.id})">شراء</button>
+    </div>
+  `;
+});
+
+// ================= شراء =================
+function buy(id){
+  const product = products.find(p=>p.id===id);
+  localStorage.setItem("pid", id);
+  document.getElementById("price").innerText = product.price + " USDT";
+
+  shop.classList.add("hidden");
+  document.getElementById("pay").classList.remove("hidden");
+}
+
+// ================= تأكيد الدفع =================
+function confirmPay(){
+  const product = products.find(
+    p=>p.id == localStorage.getItem("pid")
+  );
+
+  document.getElementById("pay").classList.add("hidden");
+  document.getElementById("delivery").classList.remove("hidden");
+
+  document.getElementById("download").href = product.file;
+}
+</script>
+
+</body>
+</html>
